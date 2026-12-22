@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#17122B"/>
+      <stop offset="100%" stop-color="#09090F"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE49E"/>
+      <stop offset="55%" stop-color="#F5C75E"/>
+      <stop offset="100%" stop-color="#C98A1B"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="96" fill="url(#bg)"/>
+  <circle cx="256" cy="256" r="184" fill="none" stroke="#7C5CFF" stroke-opacity="0.35" stroke-width="6"/>
+  <path d="M138 206 L176 132 L256 184 L336 132 L374 206 L354 244 L158 244 Z" fill="url(#gold)"/>
+  <rect x="158" y="256" width="196" height="24" rx="10" fill="url(#gold)"/>
+  <text x="256" y="366" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-weight="900" font-size="82" letter-spacing="4" fill="#F7F4EE">STOP</text>
+</svg>

@@ -1,0 +1,15 @@
+node_modules
+.runtime-state
+.git
+.env
+.env.local
+.env.production
+.env.development
+.env.*.local
+dist
+dev-dist
+test-results
+playwright-report
+*.tar.gz
+*.zip
+*.log
