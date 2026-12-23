@@ -1,0 +1,41 @@
+# ULEVO STOP 6.10.0 TITAN PRIME RELEASE CANDIDATE — Render Blueprint (Web Service + WebSockets)
+# Prioridade inicial: plano "free" (single-instance).
+# LIMITAÇÕES DO PLANO FREE: hiberna após ~15 min de inatividade (cold start de 30-60s),
+# menor disponibilidade contínua e reinícios efémeros — adequado para validação/beta.
+# Para produção contínua e multiplayer estável, suba para "starter" ou superior.
+services:
+  - type: web
+    name: ulevo-stop
+    runtime: node
+    plan: free
+    buildCommand: npm ci --legacy-peer-deps && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "22.24.0"
+      - key: ALLOW_PUBLIC_PROJECT_ZIP
+        value: "false"
+      - key: MULTI_INSTANCE
+        value: "false"
+      - key: REDIS_PROVIDER
+        value: upstash
+      - key: REDIS_CONNECT_TIMEOUT_MS
+        value: "10000"
+      - key: REDIS_COMMAND_TIMEOUT_MS
+        value: "5000"
+      - key: REDIS_HEALTH_CHECK_INTERVAL_MS
+        value: "60000"
+      - key: SESSION_SECRET
+        sync: false
+      - key: UPSTASH_REDIS_URL
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: APP_URL
+        sync: false

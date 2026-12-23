@@ -1,0 +1,485 @@
+{
+  "entities": {
+    "UserPrivate": {
+      "title": "UserPrivate",
+      "description": "Private user account data, privacy controls, preferences, and customization settings isolated from public profiles.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "publicProfile": { "type": "boolean" },
+        "allowFriendRequests": { "type": "boolean" },
+        "showOnlineStatus": { "type": "boolean" },
+        "preferredLanguage": { "type": "string", "enum": ["pt-AO", "en", "fr"], "maxLength": 10 },
+        "blockedUids": { "type": "array", "description": "Bounded list of up to 100 blocked user IDs." },
+        "favoriteRooms": { "type": "array", "description": "Bounded list of up to 20 favorite room codes." },
+        "compactUi": { "type": "boolean" },
+        "reducedMotion": { "type": "boolean" },
+        "colorScheme": { "type": "string", "enum": ["dark", "light"], "maxLength": 10 },
+        "themeId": {
+          "type": "string",
+          "enum": [
+            "cyber_neon", "gold_ultra", "dark_pro", "light_premium", "color_pop", "angola_edition", "minimal_pro",
+            "obsidian_gold", "daylight_ivory", "luanda_sunset", "royal_purple"
+          ],
+          "maxLength": 32
+        },
+        "soundPack": { "type": "string", "enum": ["classic_prime", "marimba_ao", "arcade_turbo"], "maxLength": 32 },
+        "coachPersonality": { "type": "string", "enum": ["encouraging", "strict", "angolan_mentor"], "maxLength": 32 },
+        "activeSessionId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "publicProfile", "allowFriendRequests", "showOnlineStatus", "preferredLanguage", "blockedUids", "createdAt", "updatedAt"]
+    },
+    "PublicProfile": {
+      "title": "PublicProfile",
+      "description": "Public competitive profile, handle, Angola province, XP, levels, rankings, cosmetics, medals, and achievements.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "username": { "type": "string", "minLength": 2, "maxLength": 24 },
+        "handle": { "type": "string", "maxLength": 28 },
+        "photoUrl": { "type": "string", "maxLength": 500 },
+        "avatarId": { "type": "string", "maxLength": 32 },
+        "frameId": { "type": "string", "maxLength": 32 },
+        "titleId": { "type": "string", "maxLength": 32 },
+        "themeId": { "type": "string", "maxLength": 32 },
+        "victoryFx": { "type": "string", "maxLength": 32 },
+        "bio": { "type": "string", "maxLength": 160 },
+        "country": { "type": "string", "minLength": 2, "maxLength": 8 },
+        "province": { "type": "string", "maxLength": 40 },
+        "xp": { "type": "integer" },
+        "seasonXp": { "type": "integer" },
+        "seasonId": { "type": "string", "maxLength": 40 },
+        "level": { "type": "integer" },
+        "wins": { "type": "integer" },
+        "losses": { "type": "integer" },
+        "gamesPlayed": { "type": "integer" },
+        "bestScore": { "type": "integer" },
+        "weeklyScore": { "type": "integer" },
+        "monthlyScore": { "type": "integer" },
+        "winStreak": { "type": "integer" },
+        "activeDaysStreak": { "type": "integer" },
+        "lastActiveDate": { "type": "string", "maxLength": 16 },
+        "medals": { "type": "array", "description": "Unlocked medal IDs (max 30)." },
+        "achievements": { "type": "array", "description": "Unlocked achievement IDs (max 40)." },
+        "achievementDates": { "type": "object", "description": "Map of achievement ID -> unlock ISO date." },
+        "unlockedCosmetics": { "type": "array", "description": "Unlocked cosmetic IDs (max 60)." },
+        "claimedMissions": { "type": "array", "description": "Recently claimed mission period keys (max 80)." },
+        "personalRecords": { "type": "object", "description": "Detailed player records and MVP stats." },
+        "dailyMissionDate": { "type": "string", "maxLength": 16 },
+        "dailyGamesToday": { "type": "integer" },
+        "dailyChallengeDone": { "type": "boolean" },
+        "isPublic": { "type": "boolean" },
+        "isBanned": { "type": "boolean" },
+        "lastAttestedMatchId": { "type": "string", "maxLength": 128 },
+        "lastMissionClaimId": { "type": "string", "maxLength": 128 },
+        "coins": { "type": "integer" },
+        "reputation": { "type": "integer" },
+        "competitiveRating": { "type": "integer" },
+        "lastShopClaimId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "username", "country", "xp", "level", "wins", "gamesPlayed", "bestScore", "weeklyScore", "monthlyScore", "winStreak", "activeDaysStreak", "medals", "achievements", "isPublic", "isBanned", "createdAt", "updatedAt"]
+    },
+    "MatchRecord": {
+      "title": "MatchRecord",
+      "description": "Persisted summary of a completed match with server-validated attestation signature.",
+      "type": "object",
+      "properties": {
+        "roomCode": { "type": "string", "maxLength": 24 },
+        "mode": {
+          "type": "string",
+          "enum": [
+            "classic", "lightning", "survival", "duel", "team", "tournament", "custom", "training", "local",
+            "national_championship", "world_cup", "quick_duel", "daily_challenge", "marathon", "knockout", "advanced_survival", "advanced_custom"
+          ],
+          "maxLength": 32
+        },
+        "hostUid": { "type": "string", "maxLength": 128 },
+        "winnerUid": { "type": "string", "maxLength": 128 },
+        "winnerName": { "type": "string", "maxLength": 32 },
+        "playerUids": { "type": "array", "description": "Up to 12 participant UIDs." },
+        "standingsSummary": { "type": "array", "description": "Up to 12 player score summaries." },
+        "categories": { "type": "array", "description": "Up to 20 categories used." },
+        "roundCount": { "type": "integer" },
+        "validatedXp": { "type": "integer" },
+        "attestationSignature": { "type": "string", "maxLength": 128 },
+        "roundsPreview": { "type": "array", "description": "Optional round-by-round breakdown (up to 15 rounds)." },
+        "isPublic": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["roomCode", "mode", "hostUid", "winnerName", "playerUids", "standingsSummary", "categories", "roundCount", "isPublic", "createdAt"]
+    },
+    "MatchClaim": {
+      "title": "MatchClaim",
+      "description": "Immutable HMAC-signed single-use match attestation claim linking server validation to Firestore progression.",
+      "type": "object",
+      "properties": {
+        "matchId": { "type": "string", "minLength": 8, "maxLength": 128, "pattern": "^(mp|solo)_[a-zA-Z0-9_\\-]+$" },
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "roomCode": { "type": "string", "maxLength": 24 },
+        "mode": {
+          "type": "string",
+          "enum": [
+            "classic", "lightning", "survival", "duel", "team", "tournament", "custom", "training", "local",
+            "national_championship", "world_cup", "quick_duel", "daily_challenge", "marathon", "knockout", "advanced_survival", "advanced_custom"
+          ],
+          "maxLength": 32
+        },
+        "validatedScore": { "type": "integer" },
+        "validatedXp": { "type": "integer" },
+        "seasonXp": { "type": "integer" },
+        "coinsReward": { "type": "integer" },
+        "reputationDelta": { "type": "integer" },
+        "ratingDelta": { "type": "integer" },
+        "didWin": { "type": "boolean" },
+        "isMvp": { "type": "boolean" },
+        "validWords": { "type": "integer" },
+        "uniqueWords": { "type": "integer" },
+        "stopsTriggered": { "type": "integer" },
+        "bestRoundScore": { "type": "integer" },
+        "roundCount": { "type": "integer" },
+        "signature": { "type": "string", "minLength": 64, "maxLength": 64, "pattern": "^[a-f0-9]{64}$" },
+        "nonce": { "type": "string", "minLength": 24, "maxLength": 24, "pattern": "^[a-f0-9]{24}$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["matchId", "uid", "roomCode", "mode", "validatedScore", "validatedXp", "seasonXp", "didWin", "roundCount", "signature", "nonce", "createdAt"]
+    },
+    "MissionClaim": {
+      "title": "MissionClaim",
+      "description": "Immutable HMAC-signed single-use mission reward claim linking server completion verification to Firestore XP updates.",
+      "type": "object",
+      "properties": {
+        "missionId": { "type": "string", "minLength": 3, "maxLength": 64 },
+        "periodKey": { "type": "string", "minLength": 4, "maxLength": 20 },
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "cadence": { "type": "string", "enum": ["daily", "weekly"], "maxLength": 16 },
+        "rewardXp": { "type": "integer" },
+        "seasonXp": { "type": "integer" },
+        "rewardCoins": { "type": "integer" },
+        "signature": { "type": "string", "minLength": 64, "maxLength": 64, "pattern": "^[a-f0-9]{64}$" },
+        "nonce": { "type": "string", "minLength": 24, "maxLength": 24, "pattern": "^[a-f0-9]{24}$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["missionId", "periodKey", "uid", "cadence", "rewardXp", "seasonXp", "signature", "nonce", "createdAt"]
+    },
+    "ShopClaim": {
+      "title": "ShopClaim",
+      "description": "Immutable HMAC-signed single-use Loja Prime purchase claim linking server catalog validation to coin deduction and cosmetic unlock.",
+      "type": "object",
+      "properties": {
+        "claimId": { "type": "string", "minLength": 8, "maxLength": 120, "pattern": "^shop_[a-zA-Z0-9_\\-]+$" },
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "itemId": { "type": "string", "minLength": 4, "maxLength": 64 },
+        "cosmeticId": { "type": "string", "minLength": 2, "maxLength": 48 },
+        "category": { "type": "string", "enum": ["avatar", "frame", "theme", "fx", "title"], "maxLength": 20 },
+        "priceCoins": { "type": "integer" },
+        "signature": { "type": "string", "minLength": 64, "maxLength": 64, "pattern": "^[a-f0-9]{64}$" },
+        "nonce": { "type": "string", "minLength": 24, "maxLength": 24, "pattern": "^[a-f0-9]{24}$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["claimId", "uid", "itemId", "cosmeticId", "category", "priceCoins", "signature", "nonce", "createdAt"]
+    },
+    "Friendship": {
+      "title": "Friendship",
+      "description": "Bidirectional friendship or request between two authenticated players.",
+      "type": "object",
+      "properties": {
+        "userA": { "type": "string", "maxLength": 128 },
+        "userB": { "type": "string", "maxLength": 128 },
+        "requesterUid": { "type": "string", "maxLength": 128 },
+        "requesterName": { "type": "string", "maxLength": 32 },
+        "targetName": { "type": "string", "maxLength": 32 },
+        "status": { "type": "string", "enum": ["pending", "accepted", "blocked"], "maxLength": 16 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userA", "userB", "requesterUid", "status", "createdAt", "updatedAt"]
+    },
+    "ModerationReport": {
+      "title": "ModerationReport",
+      "description": "Player safety or content moderation report.",
+      "type": "object",
+      "properties": {
+        "reporterUid": { "type": "string", "maxLength": 128 },
+        "targetUid": { "type": "string", "maxLength": 128 },
+        "targetName": { "type": "string", "maxLength": 40 },
+        "reason": { "type": "string", "maxLength": 80 },
+        "details": { "type": "string", "maxLength": 500 },
+        "roomCode": { "type": "string", "maxLength": 24 },
+        "status": { "type": "string", "enum": ["open", "reviewed", "resolved"], "maxLength": 16 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["reporterUid", "reason", "details", "status", "createdAt", "updatedAt"]
+    },
+    "CategoryPack": {
+      "title": "CategoryPack",
+      "description": "Official or custom category pack.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "language": { "type": "string", "enum": ["pt-AO", "en", "fr"], "maxLength": 10 },
+        "items": { "type": "array", "description": "Up to 20 category names." },
+        "isOfficial": { "type": "boolean" },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "language", "items", "isOfficial", "createdBy", "createdAt", "updatedAt"]
+    },
+    "AdminMember": {
+      "title": "AdminMember",
+      "description": "Delegated admin or moderator registry (managed exclusively by principal super_admin).",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "email": { "type": "string", "maxLength": 200 },
+        "role": { "type": "string", "enum": ["admin", "moderator"], "maxLength": 20 },
+        "active": { "type": "boolean" },
+        "permissions": { "type": "array", "description": "Explicitly granted permission identifiers." },
+        "grantedByUid": { "type": "string", "maxLength": 128 },
+        "grantSignature": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "role", "active", "permissions", "grantedByUid", "createdAt"]
+    },
+    "AppConfig": {
+      "title": "AppConfig",
+      "description": "Global application settings managed by admins.",
+      "type": "object",
+      "properties": {
+        "maxPlayersPerRoom": { "type": "integer" },
+        "defaultRoundDuration": { "type": "integer" },
+        "maintenanceMode": { "type": "boolean" },
+        "featuredEventTitle": { "type": "string", "maxLength": 120 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["maxPlayersPerRoom", "defaultRoundDuration", "maintenanceMode", "featuredEventTitle", "updatedAt"]
+    },
+    "ErrorLog": {
+      "title": "ErrorLog",
+      "description": "Client or operational error telemetry for admins.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "context": { "type": "string", "maxLength": 80 },
+        "message": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "context", "message", "createdAt"]
+    },
+    "SeasonDoc": {
+      "title": "SeasonDoc",
+      "description": "Competitive season configuration and status managed by admins.",
+      "type": "object",
+      "properties": {
+        "seasonId": { "type": "string", "maxLength": 40 },
+        "title": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "theme": { "type": "string", "maxLength": 80 },
+        "isActive": { "type": "boolean" },
+        "startsAt": { "type": "string", "maxLength": 32 },
+        "endsAt": { "type": "string", "maxLength": 32 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["seasonId", "title", "theme", "isActive", "updatedAt"]
+    },
+    "TournamentDoc": {
+      "title": "TournamentDoc",
+      "description": "Public or private competitive tournament managed by players or admins.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 3, "maxLength": 80 },
+        "mode": { "type": "string", "maxLength": 32 },
+        "visibility": { "type": "string", "enum": ["public", "private"], "maxLength": 16 },
+        "status": { "type": "string", "enum": ["open", "active", "completed"], "maxLength": 16 },
+        "scopeTier": { "type": "string", "enum": ["escolar", "provincial", "nacional", "africano", "mundial"], "maxLength": 20 },
+        "institution": { "type": "string", "maxLength": 80 },
+        "province": { "type": "string", "maxLength": 40 },
+        "hostUid": { "type": "string", "maxLength": 128 },
+        "hostName": { "type": "string", "maxLength": 32 },
+        "maxParticipants": { "type": "integer" },
+        "participantUids": { "type": "array", "description": "Up to 32 participant UIDs." },
+        "participantNames": { "type": "array", "description": "Up to 32 participant display names." },
+        "roomCode": { "type": "string", "maxLength": 16 },
+        "winnerName": { "type": "string", "maxLength": 32 },
+        "championName": { "type": "string", "maxLength": 32 },
+        "stage": { "type": "string", "enum": ["qualifiers", "groups", "knockout", "semifinal", "final", "completed"], "maxLength": 20 },
+        "groupStandings": { "type": "array", "description": "Group stage standings (up to 32)." },
+        "schedule": { "type": "array", "description": "Championship calendar schedule items (up to 32)." },
+        "championHistory": { "type": "array", "description": "Hall of Champions records (up to 20)." },
+        "bracketMatches": { "type": "array", "description": "Seeded knockout bracket matches (up to 16)." },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "mode", "visibility", "status", "hostUid", "hostName", "maxParticipants", "participantUids", "createdAt", "updatedAt"]
+    },
+    "PrivateChatMessage": {
+      "title": "PrivateChatMessage",
+      "description": "Direct real-time message isolated to its two authenticated participants.",
+      "type": "object",
+      "properties": {
+        "threadId": { "type": "string", "maxLength": 260 },
+        "participants": { "type": "array", "description": "Exactly 2 participant UIDs." },
+        "senderUid": { "type": "string", "maxLength": 128 },
+        "senderName": { "type": "string", "maxLength": 32 },
+        "recipientUid": { "type": "string", "maxLength": 128 },
+        "text": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["threadId", "participants", "senderUid", "senderName", "recipientUid", "text", "createdAt"]
+    },
+    "PlayerGroup": {
+      "title": "PlayerGroup",
+      "description": "Community club or group created by authenticated players.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 50 },
+        "tag": { "type": "string", "minLength": 2, "maxLength": 8 },
+        "description": { "type": "string", "maxLength": 180 },
+        "province": { "type": "string", "maxLength": 40 },
+        "ownerUid": { "type": "string", "maxLength": 128 },
+        "memberUids": { "type": "array", "description": "Up to 50 member UIDs." },
+        "captainUids": { "type": "array", "description": "Up to 15 club captain UIDs." },
+        "pendingInvites": { "type": "array", "description": "Up to 30 pending club invites." },
+        "rivalClubIds": { "type": "array", "description": "Up to 20 rival club IDs." },
+        "clubWars": { "type": "array", "description": "Up to 20 inter-club war matches." },
+        "emblemGlyph": { "type": "string", "maxLength": 16 },
+        "motto": { "type": "string", "maxLength": 120 },
+        "totalXp": { "type": "integer" },
+        "wins": { "type": "integer" },
+        "activeRoomCode": { "type": "string", "maxLength": 16 },
+        "isPublic": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "tag", "ownerUid", "memberUids", "isPublic", "createdAt", "updatedAt"]
+    },
+    "NotificationItem": {
+      "title": "NotificationItem",
+      "description": "User-isolated real-time notification for room invites, friendships, club invites, and season rewards.",
+      "type": "object",
+      "properties": {
+        "toUid": { "type": "string", "maxLength": 128 },
+        "fromUid": { "type": "string", "maxLength": 128 },
+        "fromName": { "type": "string", "maxLength": 32 },
+        "type": { "type": "string", "enum": ["invite", "friend_request", "season_reward", "system", "club_invite", "club_rivalry"], "maxLength": 24 },
+        "title": { "type": "string", "maxLength": 80 },
+        "body": { "type": "string", "maxLength": 240 },
+        "roomCode": { "type": "string", "maxLength": 16 },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["toUid", "fromUid", "fromName", "type", "title", "body", "read", "createdAt"]
+    },
+    "AdminAuditLog": {
+      "title": "AdminAuditLog",
+      "description": "Immutable admin action audit trail.",
+      "type": "object",
+      "properties": {
+        "adminUid": { "type": "string", "maxLength": 128 },
+        "adminEmail": { "type": "string", "maxLength": 200 },
+        "action": { "type": "string", "maxLength": 64 },
+        "targetUid": { "type": "string", "maxLength": 128 },
+        "details": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["adminUid", "adminEmail", "action", "details", "createdAt"]
+    },
+    "LearningProfile": {
+      "title": "LearningProfile",
+      "description": "Owner-isolated AI Coach learning stats, weak categories, and drill history.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "totalAnswered": { "type": "integer" },
+        "totalCorrect": { "type": "integer" },
+        "weakCategories": { "type": "array", "description": "Up to 10 weak category labels." },
+        "recentHistory": { "type": "array", "description": "Up to 25 recent drill summaries." },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "totalAnswered", "totalCorrect", "weakCategories", "recentHistory", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserPrivate" },
+      "description": "Owner-only and admin-only private user preferences, email, customization, and blocked list."
+    },
+    "/public_profiles/{userId}": {
+      "schema": { "$ref": "#/entities/PublicProfile" },
+      "description": "Public player profile, handle, province, XP, season XP, levels, rankings, medals, and achievements."
+    },
+    "/matches/{matchId}": {
+      "schema": { "$ref": "#/entities/MatchRecord" },
+      "description": "Persisted match results and standings."
+    },
+    "/match_claims/{claimId}": {
+      "schema": { "$ref": "#/entities/MatchClaim" },
+      "description": "Single-use server-signed match attestation claims bounding Firestore progression updates."
+    },
+    "/mission_claims/{claimId}": {
+      "schema": { "$ref": "#/entities/MissionClaim" },
+      "description": "Single-use server-signed mission reward claims bounding Firestore mission XP updates."
+    },
+    "/shop_claims/{claimId}": {
+      "schema": { "$ref": "#/entities/ShopClaim" },
+      "description": "Single-use server-signed Loja Prime purchase claims bounding coin deductions and cosmetic unlocks."
+    },
+    "/friendships/{friendshipId}": {
+      "schema": { "$ref": "#/entities/Friendship" },
+      "description": "Friendships and friend requests between users."
+    },
+    "/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/ModerationReport" },
+      "description": "Player safety reports and moderation queue."
+    },
+    "/categories_custom/{catId}": {
+      "schema": { "$ref": "#/entities/CategoryPack" },
+      "description": "Official and user-created category packs."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminMember" },
+      "description": "Authorized administrator accounts."
+    },
+    "/config/{configId}": {
+      "schema": { "$ref": "#/entities/AppConfig" },
+      "description": "Global application settings."
+    },
+    "/error_logs/{logId}": {
+      "schema": { "$ref": "#/entities/ErrorLog" },
+      "description": "Application error logs for admin monitoring."
+    },
+    "/seasons/{seasonId}": {
+      "schema": { "$ref": "#/entities/SeasonDoc" },
+      "description": "Competitive seasons managed by admins."
+    },
+    "/tournaments/{tournamentId}": {
+      "schema": { "$ref": "#/entities/TournamentDoc" },
+      "description": "Public and private competitive tournaments."
+    },
+    "/private_chats/{messageId}": {
+      "schema": { "$ref": "#/entities/PrivateChatMessage" },
+      "description": "Direct messages isolated strictly to the two participants."
+    },
+    "/player_groups/{groupId}": {
+      "schema": { "$ref": "#/entities/PlayerGroup" },
+      "description": "Player clubs and social communities."
+    },
+    "/notifications/{notifId}": {
+      "schema": { "$ref": "#/entities/NotificationItem" },
+      "description": "Real-time notifications isolated to recipient users."
+    },
+    "/admin_logs/{logId}": {
+      "schema": { "$ref": "#/entities/AdminAuditLog" },
+      "description": "Immutable administrative audit logs."
+    },
+    "/learning_logs/{userId}": {
+      "schema": { "$ref": "#/entities/LearningProfile" },
+      "description": "Owner-only AI Coach learning history and weak category tracking."
+    }
+  }
+}

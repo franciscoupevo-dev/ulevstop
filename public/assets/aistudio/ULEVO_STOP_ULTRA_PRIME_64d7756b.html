@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0b12"><meta name="description" content="ULEVO STOP Ultra Prime — jogo de palavras.">
+<title>ULEVO STOP — ULTRA PRIME</title>
+<style>
+:root{--bg:#0b0b12;--panel:#171725;--panel2:#202033;--gold:#f5c75e;--purple:#8d63ff;--pink:#ff5578;--text:#f7f4ee;--muted:#aaa8bb;--line:#39384d;--green:#4be0a0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -10%,#44266c 0,transparent 45%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+header{max-width:850px;margin:auto;padding:18px 20px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ffffff12}.brand{font-weight:950;letter-spacing:1px;font-size:20px}.brand b{color:var(--gold)}.brand small{display:block;font-size:9px;letter-spacing:4px;color:var(--gold)}.status{font-size:10px;color:var(--green);letter-spacing:1.5px}
+main{max-width:760px;margin:28px auto;padding:0 15px 40px}.screen{display:none}.screen.active{display:block}.card{background:linear-gradient(145deg,#1c1b2b,#12121d);border:1px solid var(--line);border-radius:22px;padding:26px;box-shadow:0 20px 60px #0006}.tag{color:var(--gold);font-size:10px;font-weight:900;letter-spacing:2px}h1{font-size:clamp(36px,8vw,58px);line-height:1.02;margin:17px 0}h1 em{color:var(--gold);font-style:normal}h2{font-size:26px;margin:8px 0 15px}h3{font-size:15px;margin:20px 0 10px}.muted{color:var(--muted)}label{display:block;font-size:11px;color:var(--muted);font-weight:800;letter-spacing:.7px;margin:12px 0 6px}input,textarea,select{width:100%;padding:13px 14px;border:1px solid #45445b;border-radius:12px;background:#10101a;color:white;font:inherit;outline:none}input:focus,textarea:focus,select:focus{border-color:var(--gold)}button{border:0;border-radius:12px;padding:13px 16px;font-weight:850;font-size:13px;cursor:pointer;background:var(--panel2);color:white}button:disabled{opacity:.45;cursor:not-allowed}.primary{background:linear-gradient(100deg,#f5c75e,#ffdf91);color:#211a10;width:100%;margin-top:12px}.secondary{border:1px solid #55516a}.danger{background:#63283b;color:#ffd5dc}.ghost{background:transparent;color:var(--muted);text-decoration:underline}.row{display:flex;gap:10px;align-items:center}.row>*{flex:1;min-width:0}.divider{height:1px;background:var(--line);margin:20px 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.player{background:#25243a;padding:10px 12px;border-radius:10px;margin:6px 0}.letterbox{text-align:center;padding:16px;background:#11111b;border:1px solid #69572d;border-radius:16px;margin:18px 0}.letterbox small{display:block;color:var(--muted);letter-spacing:2px;font-size:10px}.letterbox strong{display:block;font-size:68px;line-height:1.1;color:var(--gold)}.timer{font-size:23px;color:var(--gold);font-weight:900}.answer-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.answer-grid label{margin:0}.answer-grid input{margin-top:5px}.pill{display:inline-block;padding:6px 10px;border-radius:30px;background:#f5c75e18;color:var(--gold);font-size:10px;font-weight:800}.scoreline{display:flex;justify-content:space-between;gap:12px;padding:12px;background:#25243a;border-radius:10px;margin:7px 0}.scoreline b{color:var(--gold)}.notice{font-size:12px;color:var(--muted);line-height:1.5}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#fff;color:#17131c;padding:11px 16px;border-radius:12px;font-weight:800;box-shadow:0 8px 30px #0008;max-width:92%;z-index:5}.hide{display:none!important}footer{text-align:center;color:#777487;font-size:10px;padding:0 12px 25px}
+@media(max-width:520px){main{margin:18px auto}.card{padding:20px 16px}.grid,.answer-grid{grid-template-columns:1fr}.row.stack{flex-direction:column}.row.stack>*{width:100%}}
+</style>
+</head>
+<body>
+<header><div class="brand">♛ ULEVO <b>STOP</b><small>ULTRA PRIME</small></div><div class="status">● MODO LOCAL</div></header>
+<main>
+<section id="home" class="screen active"><div class="card">
+<div class="tag">O DESAFIO DAS PALAVRAS</div><h1>Pensa rápido.<br><em>Responde certo.</em></h1>
+<p class="muted">Jogo de STOP para jogar no mesmo dispositivo. Adiciona os participantes, escolhe as regras e começa a partida.</p>
+<label>NOME DO PRIMEIRO JOGADOR</label><input id="firstName" maxlength="22" placeholder="Ex.: Francisco">
+<button class="primary" id="setupBtn">Criar partida →</button>
+<div class="divider"></div><p class="notice">Esta versão HTML funciona sem servidor e sem instalação. As partidas são locais neste dispositivo; salas online com amigos em outros telemóveis exigem backend e alojamento.</p>
+</div></section>
+<section id="setup" class="screen"><div class="card"><div class="tag">CONFIGURAÇÃO DA PARTIDA</div><h2>Quem vai jogar?</h2>
+<div class="row"><input id="newPlayer" maxlength="22" placeholder="Nome do jogador"><button id="addPlayer" class="secondary">Adicionar</button></div>
+<div id="playerList"></div>
+<div class="divider"></div><h3>Regras da partida</h3>
+<div class="grid"><div><label>NÚMERO DE RONDAS</label><select id="roundLimit"><option>5</option><option selected>10</option><option>15</option><option value="0">Ilimitadas</option></select></div><div><label>TEMPO POR RONDA</label><select id="duration"><option value="60">60 segundos</option><option value="90" selected>90 segundos</option><option value="120">120 segundos</option></select></div></div>
+<label>CATEGORIAS (separadas por vírgula)</label><textarea id="categories" rows="3">Nome, Animal, País, Cidade, Fruta, Objecto, Profissão, Comida</textarea>
+<button class="primary" id="beginBtn">Começar jogo →</button><button class="ghost" id="homeBtn">Voltar</button>
+</div></section>
+<section id="play" class="screen"><div class="card"><div class="row"><div><div class="tag">RONDA <span id="roundNo">1</span></div><h2>É hora de jogar!</h2></div><div class="timer" id="timer">01:30</div></div>
+<div class="letterbox"><small>A LETRA SORTEADA É</small><strong id="letter">A</strong><small>As respostas devem começar por esta letra.</small></div>
+<div class="notice" id="turnLabel"></div><form id="answerForm"><div id="answerFields" class="answer-grid"></div><button class="primary" type="submit">Guardar respostas ✓</button></form>
+<button class="danger" id="stopBtn" style="width:100%;margin-top:10px">STOP — terminar ronda</button>
+<p class="notice">No modo local, cada participante joga à vez no mesmo dispositivo. Depois de guardar, passa o dispositivo ao próximo jogador.</p>
+</div></section>
+<section id="results" class="screen"><div class="card"><div class="tag">RESULTADO DA RONDA</div><h2>Classificação</h2><div id="roundResults"></div><button class="primary" id="nextBtn">Próximo jogador / ronda →</button><button class="ghost" id="finalBtn">Terminar partida</button></div></section>
+<section id="final" class="screen"><div class="card"><div class="tag">FIM DA PARTIDA</div><h2>🏆 Classificação final</h2><div id="finalResults"></div><button class="primary" id="restartBtn">Nova partida</button></div></section>
+</main><footer>ULEVO STOP — ULTRA PRIME · Versão HTML local</footer><div id="toast" class="toast hide"></div>
+<script>
+const $=id=>document.getElementById(id);let players=[],categories=[],round=1,roundLimit=10,duration=90,letter="",turn=0,turnAnswers={},timer=null,seconds=0,roundScores=[];
+const letters="ABCDEFGHIJKLMNOPRSTUV";
+function show(id){document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));$(id).classList.add("active")}
+function toast(t){$("toast").textContent=t;$("toast").classList.remove("hide");setTimeout(()=>$("toast").classList.add("hide"),2300)}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function renderPlayers(){$("playerList").innerHTML=players.map((p,i)=>`<div class="player row"><span>${i+1}. ${esc(p.name)}</span><b>${p.score} pts</b><button data-remove="${i}" class="danger" style="flex:0;padding:6px 10px">×</button></div>`).join("");document.querySelectorAll("[data-remove]").forEach(b=>b.onclick=()=>{players.splice(+b.dataset.remove,1);renderPlayers()})}
+$("setupBtn").onclick=()=>{let n=$("firstName").value.trim();if(!n)return toast("Escreve o nome do primeiro jogador.");players=[{name:n,score:0}];renderPlayers();show("setup")};
+$("addPlayer").onclick=()=>{let n=$("newPlayer").value.trim();if(!n)return toast("Escreve o nome.");if(players.some(p=>p.name.toLowerCase()===n.toLowerCase()))return toast("Esse nome já está na partida.");if(players.length>=12)return toast("Máximo de 12 jogadores.");players.push({name:n,score:0});$("newPlayer").value="";renderPlayers()};
+$("homeBtn").onclick=()=>show("home");
+$("beginBtn").onclick=()=>{if(!players.length)return toast("Adiciona pelo menos um jogador.");categories=$("categories").value.split(",").map(x=>x.trim()).filter(Boolean);if(!categories.length)return toast("Adiciona pelo menos uma categoria.");roundLimit=+$("roundLimit").value;duration=+$("duration").value;players.forEach(p=>p.score=0);round=1;turn=0;beginTurn()};
+function beginTurn(){turnAnswers={};letter=letters[Math.floor(Math.random()*letters.length)];seconds=duration;$("roundNo").textContent=round;$("letter").textContent=letter;$("turnLabel").textContent=`Vez de ${players[turn].name} — prepara as respostas.`;$("answerFields").innerHTML=categories.map((c,i)=>`<label>${esc(c)}<input name="c${i}" maxlength="60" placeholder="Começa por ${letter}"></label>`).join("");$("answerForm").querySelector("button").disabled=false;show("play");drawTimer();clearInterval(timer);timer=setInterval(()=>{seconds--;drawTimer();if(seconds<=0)endTurn()},1000)}
+function drawTimer(){$("timer").textContent=`${String(Math.floor(seconds/60)).padStart(2,"0")}:${String(seconds%60).padStart(2,"0")}`}
+$("answerForm").onsubmit=e=>{e.preventDefault();const fd=new FormData(e.target);turnAnswers={};categories.forEach((c,i)=>turnAnswers[c]=String(fd.get("c"+i)||"").trim());$("answerForm").querySelector("button").disabled=true;endTurn()};
+$("stopBtn").onclick=()=>{if(confirm("Terminar a vez deste jogador?"))endTurn()};
+function endTurn(){if(!$("play").classList.contains("active"))return;clearInterval(timer);if(!Object.keys(turnAnswers).length){const fd=new FormData($("answerForm"));categories.forEach((c,i)=>turnAnswers[c]=String(fd.get("c"+i)||"").trim())}let gained=0;const details=[];categories.forEach(c=>{let a=(turnAnswers[c]||"").trim();let pts=0;if(a&&a[0].toLocaleUpperCase()===letter)pts=10;else if(a)pts=0;gained+=pts;details.push({category:c,answer:a,points:pts})});players[turn].score+=gained;roundScores.push({name:players[turn].name,details,gained});turn++;if(turn<players.length){$("roundResults").innerHTML=`<p>${esc(players[turn-1].name)} terminou com <b>${gained} pontos</b>. Agora passa o dispositivo para ${esc(players[turn].name)}.</p>`;$("nextBtn").textContent="Próximo jogador →";}else{$("roundResults").innerHTML=roundScores.map(r=>`<div class="scoreline"><span>${esc(r.name)}</span><b>+${r.gained} pts</b></div>`).join("")+`<div class="divider"></div><p class="notice">Pontuação desta ronda. Respostas são verificadas pela letra inicial; a validade do conteúdo deve ser confirmada pelos jogadores.</p>`;$("nextBtn").textContent=(roundLimit===0||round<roundLimit)?"Próxima ronda →":"Ver classificação final";}show("results")}
+$("nextBtn").onclick=()=>{if(turn<players.length){beginTurn();return}if(roundLimit&&round>=roundLimit){finalResults();return}round++;turn=0;roundScores=[];beginTurn()};
+function finalResults(){clearInterval(timer);$("finalResults").innerHTML=[...players].sort((a,b)=>b.score-a.score).map((p,i)=>`<div class="scoreline"><span>${i+1}. ${esc(p.name)}</span><b>${p.score} pts</b></div>`).join("");show("final")}
+$("finalBtn").onclick=finalResults;$("restartBtn").onclick=()=>{players=[];categories=[];roundScores=[];$("firstName").value="";show("home")};
+</script></body></html>

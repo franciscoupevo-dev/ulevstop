@@ -1,0 +1,6 @@
+{
+  "name": "ULEVO STOP — Viral Ultra Prime",
+  "description": "O jogo de palavras multiplayer mais completo de Angola. Pensa rápido. Responde certo. Domina o jogo.",
+  "requestFramePermissions": ["microphone", "camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,12 @@
+node_modules/
+build/
+dist/
+dev-dist/
+coverage/
+.runtime-state/
+.DS_Store
+*.log
+*.key
+.env*
+!.env.example
+test-results/
