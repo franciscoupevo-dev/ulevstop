@@ -256,13 +256,13 @@ export function resolveAppUrl(env: NodeJS.ProcessEnv = process.env, port = DEFAU
   source: 'set' | 'auto_detected';
   note: string;
 } {
-  const rawAppUrl = (env.APP_URL || '').trim();
+  const rawAppUrl = (env.APP_URL || env.RAILWAY_PUBLIC_DOMAIN || '').trim();
   const normalizedAppUrl = normalizeOrigin(rawAppUrl);
   if (normalizedAppUrl) {
     return {
       url: normalizedAppUrl,
       source: 'set',
-      note: 'Definido via APP_URL.',
+      note: env.APP_URL ? 'Definido via APP_URL.' : 'Detectado a partir do domínio Railway (RAILWAY_PUBLIC_DOMAIN).',
     };
   }
 
@@ -308,6 +308,7 @@ export function resolveAllowedOrigins(env: NodeJS.ProcessEnv = process.env): Set
   };
 
   addRaw(env.APP_URL);
+  addRaw(env.RAILWAY_PUBLIC_DOMAIN);
   addRaw(env.SHARED_APP_URL);
   addRaw(env.ALLOWED_ORIGIN);
   addRaw(env.ALLOWED_ORIGINS);
